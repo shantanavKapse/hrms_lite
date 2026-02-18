@@ -12,11 +12,12 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# CORS middleware - allow all origins for deployment flexibility
+# CORS middleware - allow all origins
+# Note: allow_credentials must be False when allow_origins=["*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
